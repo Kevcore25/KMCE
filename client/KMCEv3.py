@@ -1,4 +1,4 @@
-VERSION = '2.0'
+VERSION = '2.1'
 
 '''
 2.0 release notes:
@@ -705,7 +705,8 @@ class KMCE:
                 result = self.__RCON.command("list")
                 if len(result) > 0:
                     try:
-                        self.currentPlayers = result.split(": ", 1)[1].split(", ").remove('')
+                        self.currentPlayers = result.split(": ", 1)[1].split(", ")
+                        if '' in self.currentPlayers: self.currentPlayers.remove('')
                         return True
                     except IndexError:
                         pass
@@ -871,9 +872,6 @@ class KMCE:
             return int(re.search(r'\d+', result.replace(player, "")).group())
         except:
             return 0
-
-# Since 2.0, KCKMCE is moved to its own separate project.
-# KMCE now remains its own project and KCKMCE builds on top of KMCE.
 
 if Config.CHECK_FOR_UPDATES:
     updater()
